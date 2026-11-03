@@ -1,1 +1,32 @@
 = Using Interfaces
+
+== User LED (LED11)
+
+The User LED (LED11) is a yellow-green LED for testing FPGA designs and software.
+
+Bit 10 of SW1 controls the connection between the OBC's UIO2_15 pin and the User LED circuit.
+To use the User LED, set Bit 10 of SW1 to ON.
+
+[NOTE]
+====
+UIO2_15 remains connected to pin 16 of CON8 regardless of the setting of Bit 10 of SW1.
+If you use UIO2_15 for another purpose, set Bit 10 of SW1 to OFF to disconnect the User LED circuit.
+====
+
+The following diagram shows how the User LED is connected.
+
+image::UserLED_Circuit.svg[User LED circuit diagram]
+
+With Bit 10 of SW1 set to ON, the User LED is off when UIO2_15 is LOW and on when UIO2_15 is HIGH.
+With Bit 10 of SW1 set to OFF, the User LED circuit is disconnected from UIO2_15, so the LED stays off regardless of the signal level on UIO2_15.
+
+[width="60%",cols="1,1,1",options="header"]
+|===
+|SW1 Bit 10 |UIO2_15 Signal Level |LED State
+|OFF        |-                    |OFF
+|ON         |LOW                  |OFF
+|ON         |HIGH                 |ON
+|===
+
+For instructions on blinking the User LED with Zephyr, see
+xref:software:run-zephyr-samples/blinky.adoc[].

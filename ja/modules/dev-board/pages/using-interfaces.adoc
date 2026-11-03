@@ -1,1 +1,33 @@
 = インターフェースの使用方法
+
+== ユーザー LED（LED11）
+
+ユーザー LED（LED11）は、FPGA やソフトウェアの評価に使用する黄緑色の LED です。
+
+ユーザー LED は、SW1 の Bit 10 を介して OBC の UIO2_15 と接続されています。
+ユーザー LED を使用する場合は、SW1 の Bit 10 を ON にして、UIO2_15 とユーザー LED 回路を接続してください。
+
+[NOTE]
+====
+UIO2_15 は、SW1 の Bit 10 の設定にかかわらず、CON8 の 16 番ピンに接続されています。
+UIO2_15 をユーザー LED 以外の用途で使用する場合は、SW1 の Bit 10 を OFF にして、ユーザー LED 回路を切り離してください。
+====
+
+ユーザー LED の接続概略図を以下に示します。
+
+:user-led-alt: ユーザー LED の接続概略図
+image::scobc-a1:dev-board:UserLED_Circuit.svg[{user-led-alt}]
+
+SW1 の Bit 10 が ON の場合、ユーザー LED は UIO2_15 が LOW で消灯し、HIGH で点灯します。
+SW1 の Bit 10 が OFF の場合、ユーザー LED 回路は UIO2_15 から切り離されるため、UIO2_15 の信号レベルにかかわらず消灯します。
+
+[width="60%",cols="1,1,1",options="header"]
+|===
+|SW1 Bit 10 |UIO2_15 信号レベル |LED 状態
+|OFF        |-                 |消灯
+|ON         |LOW               |消灯
+|ON         |HIGH              |点灯
+|===
+
+Zephyr を使用してユーザー LED を点滅させる方法については、
+xref:software:run-zephyr-samples/blinky.adoc[] を参照してください。
