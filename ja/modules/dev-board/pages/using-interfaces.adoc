@@ -31,3 +31,42 @@ SW1 の Bit 10 が OFF の場合、ユーザー LED 回路は UIO2_15 から切�
 
 Zephyr を使用してユーザー LED を点滅させる方法については、
 xref:software:run-zephyr-samples/blinky.adoc[] を参照してください。
+
+== ユーザー温度センサー（IC7）
+
+ユーザー温度センサー（IC7）は、I2C 通信を使用するソフトウェアの評価に使用します。
+Dev Board には、TI 製の TMP175 が搭載されています。
+
+IC7 は、ユーザースイッチ（SW1）の Bit 7 と Bit 8 を介して、OBC の External I2C（I2C_EXT）に接続されています。
+
+IC7 を使用する場合は、SW1 の Bit 7 と Bit 8 をどちらも ON にしてください。
+
+ユーザー温度センサーの接続概略図を以下に示します。
+
+:user-tmp-alt: ユーザー温度センサーの接続概略図
+image::scobc-a1:dev-board:UserTMP_Circuit.svg[{user-tmp-alt}]
+
+[width="80%",cols="1,2,2,2",options="header"]
+|===
+|SW1 の Bit |信号 |OFF |ON
+|Bit 7 |I2C_EXT_SCL |IC7 から切断 |IC7 に接続
+|Bit 8 |I2C_EXT_SDA |IC7 から切断 |IC7 に接続
+|===
+
+IC7 の 7 ビット I2C ターゲットアドレスは、`0x4B`（`0b1001011`）です。
+温度データの取得方法は、xref:software:use-zephyr-drivers/i2c.adoc[I2C ドライバサンプル]を参照してください。
+
+[NOTE]
+====
+I2C_EXT は、SW1 の Bit 7 と Bit 8 の設定にかかわらず、CON10 の 7 番ピン（SCL）と 8 番ピン（SDA）に接続されています。
+
+外部の I2C デバイスのアドレスが IC7 と同じ `0x4B` の場合は、SW1 の Bit 7 と Bit 8 をどちらも OFF にして、IC7 を I2C_EXT から切り離してください。
+====
+
+TP26（SCL）と TP27（SDA）は、ロジックアナライザーやオシロスコープで I2C の波形を観測するためのテストピンです。
+
+[CAUTION]
+====
+TP26 と TP27 には、FPGA から出力するユーザー IO 信号を接続しないでください。
+電源ドメインが異なるため、故障の原因になります。
+====

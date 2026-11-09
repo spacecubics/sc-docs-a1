@@ -30,3 +30,41 @@ With Bit 10 of SW1 set to OFF, the User LED circuit is disconnected from UIO2_15
 
 For instructions on blinking the User LED with Zephyr, see
 xref:software:run-zephyr-samples/blinky.adoc[].
+
+== User Temperature Sensor (IC7)
+
+Use the User Temperature Sensor (IC7) to test software that communicates over I2C.
+The Dev Board uses a Texas Instruments TMP175.
+
+Bits 7 and 8 of SW1 connect IC7 to the OBC's external I2C bus (I2C_EXT).
+
+To use IC7, set both bits to ON.
+
+The following diagram shows how the User Temperature Sensor is connected.
+
+image::UserTMP_Circuit.svg[User Temperature Sensor circuit diagram]
+
+[width="80%",cols="1,2,2,2",options="header"]
+|===
+|SW1 Bit |Signal |OFF |ON
+|Bit 7 |I2C_EXT_SCL |Disconnected from IC7 |Connected to IC7
+|Bit 8 |I2C_EXT_SDA |Disconnected from IC7 |Connected to IC7
+|===
+
+The 7-bit I2C target address of IC7 is `0x4B` (`0b1001011`).
+For instructions on reading temperature data, see the xref:software:use-zephyr-drivers/i2c.adoc[I2C driver sample].
+
+[NOTE]
+====
+I2C_EXT remains connected to pins 7 (SCL) and 8 (SDA) of CON10 regardless of the settings of Bits 7 and 8 of SW1.
+
+If an external I2C device uses the same address as IC7 (`0x4B`), set Bits 7 and 8 of SW1 to OFF to disconnect IC7 from I2C_EXT.
+====
+
+Use test points TP26 (SCL) and TP27 (SDA) to observe the I2C waveforms with a logic analyzer or oscilloscope.
+
+[CAUTION]
+====
+Do not connect User IO outputs from the FPGA to TP26 or TP27.
+The signals belong to different power domains, and connecting them may damage the hardware.
+====
