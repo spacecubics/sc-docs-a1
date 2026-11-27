@@ -124,13 +124,48 @@ sudo cp ~/zephyr-sdk-[VERSION]/sysroots/x86_64-pokysdk-linux/usr/share/openocd/c
 sudo udevadm control --reload
 ----
 
-=== OpenOCD 関連パッケージのインストール
+=== OpenOCD のビルドとインストール
 
-*OpenOCD* による書き込みに必要なパッケージをインストールします。
+OpenOCD をソースコードからビルドしてインストールします。
+この作業は初回セットアップ時のみ必要となります。
+
+まずは OpenOCD ビルドに必要なパッケージをインストールします。
 
 [source, console]
 ----
-sudo apt install libftdi1 libgpiod2 libhidapi-hidraw0 libcapstone4
+sudo apt update
+sudo apt install build-essential autoconf automake libtool pkg-config texinfo \
+    libusb-1.0-0-dev libhidapi-dev
+----
+
+[TIP]
+====
+On macOS:
+
+Homebrew を使う場合は、次のパッケージをインストールしてください。
+
+[source, console]
+----
+brew install autoconf automake libtool pkgconf libusb libftdi hidapi texinfo
+export PATH="$(brew --prefix texinfo)/bin:$PATH"
+----
+====
+
+==== ビルドと動作確認
+
+`west update` が完了したら、サンプルリポジトリで OpenOCD ビルドスクリプトを実行します。
+
+[source, console]
+----
+cd ~/myproject
+./scobc-a1-sample/scripts/build-openocd.sh
+----
+
+インストールした OpenOCD が起動することを確認します。
+
+[source, console]
+----
+"$(west list openocd -f '{abspath}')/bin/openocd" --version
 ----
 
 === tio パッケージのインストール
