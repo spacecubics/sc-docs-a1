@@ -56,7 +56,7 @@ Memory Scrubbing Control Registerは、メモリスクラビング機能の設�
 このレジスタのMemory Scrubbing EnableをONにすると、SRAMの全フィールドの定期的な読み出し行い書き込まれたデータのチェックを行います。
 
 メモリスクラビング機能は、SRAMの全領域のデータに対し定期的なエラーチェックを行う機能です。
-メモリスクラビング機能により検出したデータのエラーを修復する場合には、メモリ修復機能 (ECC Error Collect Enable RegisterのECCCOLENビット)も有効にする必要があります。
+メモリスクラビング機能を有効化する場合は、メモリ修復機能 (ECC Error Collect Enable RegisterのECCCOLENビット)も有効にする必要があります。
 
 MEMSCRCYCはメモリスクラビングのための メモリ読み出しが発生する間隔を設定します。
 MEMSCRCYCの初期値は 1791に設定されています。
