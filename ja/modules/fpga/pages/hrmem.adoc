@@ -56,7 +56,7 @@ Memory Scrubbing Control Registerは、メモリスクラビング機能の設�
 このレジスタのMemory Scrubbing EnableをONにすると、SRAMの全フィールドの定期的な読み出し行い書き込まれたデータのチェックを行います。
 
 メモリスクラビング機能は、SRAMの全領域のデータに対し定期的なエラーチェックを行う機能です。
-メモリスクラビング機能により検出したデータのエラーを修復する場合には、メモリ修復機能 (ECC Error Collect Enable RegisterのECCCOLENビット)も有効にする必要があります。
+メモリスクラビング機能を有効化する場合は、メモリ修復機能 (ECC Error Collect Enable RegisterのECCCOLENビット)も有効にする必要があります。
 
 MEMSCRCYCはメモリスクラビングのための メモリ読み出しが発生する間隔を設定します。
 MEMSCRCYCの初期値は 1791に設定されています。
@@ -66,13 +66,13 @@ MEMSCRCYCの初期値は 1791に設定されています。
 [cols="1,3,3,12,1",options="header",]
 |===
 |bit   |Symbol      |Field                 |Description |R/W
-|31:16 |MEMSCRCYC   |Memory Scrubbing Cycle             |メモリスクラビングによる読み出しアクセスの間隔を設定するビットです。設定はシステムクロックのサイクル数で設定します。 +
+|31:16 |MEMSCRCYC   |Memory Scrubbing Cycle             |メモリスクラビングによる読み出しアクセスの間隔を設定するビットです。本フィールドには、読み出しアクセスの間隔を構成するシステムクロックのサイクル数から 1 引いた値を設定します。 +
 0: 設定禁止 +
-1: 1 サイクル +
-2: 2 サイクル +
+1: 2 サイクル +
+2: 3 サイクル +
 … +
-65535: 65535 サイクル +
-初期状態では、1791 Cycle間隔に設定されています。         |R/W
+65535: 65536 サイクル +
+初期状態では、1792 Cycle間隔に設定されています。         |R/W
 |15:9  |-           |Reserved                           |Reserved    |-
 |8     |COLFSRDSTPB |Memory Scrubbing Arbitration Enable |エラー修復データ FIFOが Full状態でのメモリスクラビング制御方法を設定するビットです。 +
 本ビットが0の時、エラー修復データ FIFOがFullになるとメモリスクラビング機能を停止します。 +
