@@ -1,6 +1,7 @@
 = AXI SPI LogicCORE
 
 AXI SPI は、SPI転送を行うためのIPコアです。
+AMD (旧Xilinx)が提供する IPコアを採用しています。
 このコアは標準イメージにおいて、ユーザーが設計する Mission Bus Systemに実装されています。
 
 採用するIPコアの正式名称は AXI Quad SPI LogicCORE IPですが、Single SPIモードでのみ動作する事ができます。
