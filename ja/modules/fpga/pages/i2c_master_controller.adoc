@@ -247,7 +247,7 @@ I2C START Hold Timing Setting Registerは、I2C規格における START/Repeated
 
 [stem]
 ++++
-tHDSTA [s] = System\ Clock\ period\ [s] \times \left(I2CM\_THDSTA +1\right)
+tHDSTA[s] = System\ Clock\ period[s] \times \left(I2CM\_THDSTA +1\right)
 ++++
 
 このレジスタの設定を行う場合は「I2Cタイミングパラメータの設定」も参照してください。
@@ -269,7 +269,7 @@ I2C STOP Setup Timing Setting Registerは、I2C規格における STOP Condition
 
 [stem]
 ++++
-tSUSTO [s] = System\ Clock\ period\ [s] \times \left(I2CM\_TSUSTO +1\right)
+tSUSTO[s] = System\ Clock\ period[s] \times \left(I2CM\_TSUSTO +1\right)
 ++++
 
 マルチマスター構成となる場合、または、クロックストレッチ機能を持った I2Cデバイスと接続して通信する場合、このレジスタは"0x3"以上に設定してください。
@@ -295,7 +295,7 @@ RegisterのI2CM_ENビットが"0"の時のみ書き込みが可能です。
 
 [stem]
 ++++
-tSUSTA [s] = System\ Clock\ period\ [s] \times \left(I2CM\_TSUSTA +1\right)
+tSUSTA[s] = System\ Clock\ period[s] \times \left(I2CM\_TSUSTA +1\right)
 ++++
 
 マルチマスター構成となる場合、または、クロックストレッチ機能を持った I2Cデバイスと接続して通信する場合、このレジスタは 0x3以上に設定してください。
@@ -319,7 +319,7 @@ I2C Clock High Timing Setting Registerは、I2C規格における SCLのHigh時�
 
 [stem]
 ++++
-tHIGH\ [s] = System\ Clock\ period\ [s] \times \left(I2CM\_THIGH +1\right)
+tHIGH[s] = System\ Clock\ period[s] \times \left(I2CM\_THIGH +1\right)
 ++++
 
 このレジスタは必ず"0x4"以上に設定する必要があります。
@@ -342,7 +342,7 @@ I2C Data Hold Timing Setting Registerは、I2C規格におけるデータのHold
 
 [stem]
 ++++
-tHDDAT\ [s] = System\ Clock\ period\ [s] \times \left(I2CM\_THDDAT +1\right)
+tHDDAT[s] = System\ Clock\ period[s] \times \left(I2CM\_THDDAT +1\right)
 ++++
 
 マルチマスター構成となる場合、または、クロックストレッチ機能を持った I2Cデバイスと接続して通信する場合、このレジスタは"0x3"以上に設定してください。
@@ -366,14 +366,14 @@ I2C Data Setup Timing Setting Registerは、I2C規格におけるデータのSet
 
 [stem]
 ++++
-tSUDAT\ [s] = System\ Clock\ period\ [s] \times \left(I2CM\_TSUDAT +1\right)
+tSUDAT[s] = System\ Clock\ period[s] \times \left(I2CM\_TSUDAT +1\right)
 ++++
 
 また、SCLのLow時間(tLOW)は、Data Hold TimeとData Setup Timeの和により決定されます。
 
 [stem]
 ++++
-tLOW\ [s] = tHDDAT\ [s] + tSUDAT\ [s]
+tLOW[s] = tHDDAT[s] + tSUDAT[s]
 ++++
 
 このレジスタの設定を行う場合は「I2Cタイミングパラメータの設定」も参照してください。
@@ -395,7 +395,7 @@ I2C Bus Free Timing Setting Registerは、I2C規格における ConditionとSTAR
 
 [stem]
 ++++
-tBUF\ [s] = System\ Clock\ period\ [s] \times \left(I2CM\_TBUF +1\right)
+tBUF[s] = System\ Clock\ period[s] \times \left(I2CM\_TBUF +1\right)
 ++++
 
 このレジスタの設定を行う場合は「I2Cタイミングパラメータの設定」も参照してください。
@@ -418,7 +418,7 @@ SCLの立ち上がりタイミングを起点として、このレジスタに�
 
 [stem]
 ++++
-SDA\ Sampling\ Delay\ [s] = System\ Clock\ period\ [s] \times I2CM\_SMPLDLY
+SDA\ Sampling\ Delay[s] = System\ Clock\ period[s] \times I2CM\_SMPLDLY
 ++++
 
 === I2C Bus Filter Setting Register (Offset 0x0050)
@@ -441,7 +441,7 @@ I2CM_FLTCYCの値は、以下の計算で算出される値を設定します。
 
 [stem]
 ++++
-I2CM\_FLTCYC = System\ Clock\ Frequency [MHz] \times Filter\ Timing [us] - 1
+I2CM\_FLTCYC = System\ Clock\ Frequency[MHz] \times Filter\ Timing[us] - 1
 ++++
 
 このレジスタの設定を行う場合は「I2Cタイミングパラメータの設定」も参照してください。
