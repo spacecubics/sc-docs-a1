@@ -230,7 +230,7 @@ I2C SCL Timeout Setting Registerは、SCL Timeout割り込み発生させるた�
 |15:0  |I2CM_SCLTOPROD |I2C SCL Timeout Period |I2CM_SCLTO割り込みを発生させる SCL Low期間を設定するためのフィールドです。このフィールドには、1 us単位の Timeout時間を設定します。本フィールドを0に設定した場合は I2CM_SCLTOは無効となり、割り込みは発生しません。|R/W
 |===
 
-==== I2C START Hold Timing Setting Register (Offset 0x0030)
+=== I2C START Hold Timing Setting Register (Offset 0x0030)
 
 I2C START Hold Timing Setting Registerは、I2C規格における START/Repeated START Conditionの Hold時間を設定するためのレジスタです。
 このレジスタは、I2C Enable RegisterのI2CM_ENビットが"0"の時のみ書き込みが可能です。
@@ -302,7 +302,7 @@ tSUSTA [s] = System\ Clock\ period\ [s] \times \left(I2CM\_TSUSTA +1\right)
 
 このレジスタの設定を行う場合は「I2Cタイミングパラメータの設定」も参照してください。
 
-==== I2C Clock High Timing Setting Register (Offset 0x003C)
+=== I2C Clock High Timing Setting Register (Offset 0x003C)
 
 I2C Clock High Timing Setting Registerは、I2C規格における SCLのHigh時間を設定するレジスタです。
 このレジスタは、I2C Enable RegisterのI2CM_ENビットが"0"の時のみ書き込みが可能です。
