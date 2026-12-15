@@ -1,14 +1,14 @@
-= AHB UART Lite
+= UART Lite
 
-AHB UART Liteは、UART通信を行うためのモジュールです。
+UART Liteは、UART通信を行うためのモジュールです。
 このモジュールはコンソール出力など簡易なシリアルデータの送受信を行うことを目的としているため、フロー制御を行う機能は持っていません。
 
 == レジスタ詳細
 
-AHB UARTコアは、システムに 7個実装されています。
+UART Liteコアは、システムに 7個実装されています。
 このうち 6個は、標準イメージにおいて、ユーザーが設計する Mission Bus Systemに実装されています。
 
-.AHB UART Lite Base Address
+.UART Lite Base Address
 [cols=",,",options="header",]
 |===
 |IP Core                 | Base Address | Comment
@@ -21,7 +21,7 @@ AHB UARTコアは、システムに 7個実装されています。
 |UART Lite 6             | 0x5005_0000  | Implemented in Mission Bus System
 |===
 
-.AHB UART Lite Registerメモリマップ
+.UART Lite Registerメモリマップ
 [cols="4,4,10,2",options="header",]
 |===
 |Offset |Symbol        |Register                          |Initial
@@ -30,7 +30,7 @@ AHB UARTコアは、システムに 7個実装されています。
 |0x0008 |UARTL_STATR   |Status Register                   |0x00000004
 |0x000C |UARTL_CTRLR   |Control Register                  |0x00000000
 |0x0010 |UARTL_UBRSR   |UART Baudrate Setting Register    |0x000001A0
-|0xF000 |UARTL_VER     |AHB UART Lite IP Version Register |-
+|0xF000 |UARTL_VER     |UART Lite IP Version Register     |-
 |===
 
 === Rx FIFO Register (Offset 0x0000)
@@ -66,7 +66,7 @@ Tx FIFOは送信するデータを 1 Byte単位で最大 16エントリまで格
 
 === Status Register (Offset 0x0008)
 
-Status Registerは、AHB UART Liteの Errorや
+Status Registerは、UART Liteの Errorや
 FIFOのステータスを確認するためのレジスタです。
 
 Control Registerの INTENACTLが
@@ -174,15 +174,15 @@ Registerは、UART通信のボーレートを設定するためのレジスタ�
 |15:0 |UDIVSET |UART Divider Setting |UART通信のボーレートを設定するためのフィールドです。 |R/W
 |===
 
-=== AHB UART Lite IP Version Register (Offset: 0xF000)
+=== UART Lite IP Version Register (Offset: 0xF000)
 
-AHB UART Lite IPのバージョン管理用レジスタです。
+UART Lite IPのバージョン管理用レジスタです。
 
-.AHB UART Lite IP Version Register ビットフィールド
+.UART Lite IP Version Register ビットフィールド
 [cols="1,3,3,12,1",options="header",]
 |===
 |bit   |Symbol |Field                          |Description                            |R/W
-|31:24 |MAJVER |AHB UART Lite IP Major Version |AHB UART LiteコアのMajor Versionです。 |RO
-|23:16 |MINVER |AHB UART Lite IP Minor Version |AHB UART LiteコアのMinor Versionです。 |RO
-|15:0  |PATVER |AHB UART Lite IP Patch Version |AHB UART LiteコアのPatch Versionです。 |RO
+|31:24 |MAJVER |UART Lite IP Major Version     |UART LiteコアのMajor Versionです。     |RO
+|23:16 |MINVER |UART Lite IP Minor Version     |UART LiteコアのMinor Versionです。     |RO
+|15:0  |PATVER |UART Lite IP Patch Version     |UART LiteコアのPatch Versionです。     |RO
 |===
