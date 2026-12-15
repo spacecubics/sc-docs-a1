@@ -168,7 +168,7 @@ FPGAが提供する 32本の User IO信号が不足する場合には、使用�
 ** TRCH選択時: `VDD_3V3_SYS`
 ** FPGA選択時: `VDD_3V3_IO`
 
-image::scobc-a1:ROOT:user_io_vdd33.png[scaledwidth=100%]
+image::scobc-a1:ROOT:hardware_options.png[scaledwidth=100%]
 
 この図は、全てTRCHを選択した場合の例です。
 
