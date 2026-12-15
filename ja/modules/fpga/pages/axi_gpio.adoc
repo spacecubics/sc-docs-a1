@@ -1,6 +1,7 @@
 = AXI GPIO LogicCORE
 
 AXI GPIO は、General Purpose IOコアです。
+AMD (旧Xilinx)が提供する IPコアを採用しています。
 このコアは標準イメージにおいて、ユーザーが設計する Mission Bus Systemに実装されています。
 
 このコアは以下のアドレスに配置されています。
