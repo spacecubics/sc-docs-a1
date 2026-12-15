@@ -418,7 +418,7 @@ SCLの立ち上がりタイミングを起点として、このレジスタに�
 
 [stem]
 ++++
-SDA Sampling Delay\ [s] = System\ Clock\ period\ [s] \times I2CM\_SMPLDLY
+SDA\ Sampling\ Delay\ [s] = System\ Clock\ period\ [s] \times I2CM\_SMPLDLY
 ++++
 
 === I2C Bus Filter Setting Register (Offset 0x0050)
@@ -441,7 +441,7 @@ I2CM_FLTCYCの値は、以下の計算で算出される値を設定します。
 
 [stem]
 ++++
-I2CM\_FLTCYC = System Clock Frequency [MHz] \times Filter Timing [us] - 1
+I2CM\_FLTCYC = System\ Clock\ Frequency [MHz] \times Filter\ Timing [us] - 1
 ++++
 
 このレジスタの設定を行う場合は「I2Cタイミングパラメータの設定」も参照してください。

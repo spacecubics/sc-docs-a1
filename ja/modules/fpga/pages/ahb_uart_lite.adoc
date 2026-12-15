@@ -164,7 +164,7 @@ Registerは、UART通信のボーレートを設定するためのレジスタ�
 
 [stem]
 ++++
- UDIVSET= \frac{1}{baudrate[bps] \times SYSCLK period[s]} -1
+ UDIVSET= \frac{1}{baudrate[bps] \times SYSCLK\ period[s]} -1
 ++++
 
 .UART Baudrate Setting Register ビットフィールド
