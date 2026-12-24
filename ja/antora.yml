@@ -2,6 +2,9 @@ name: scobc-a1-ja
 title: SC-OBC Module A1 (ja)
 version: "latest"
 start_page: index.adoc
+asciidoc:
+  attributes:
+    page-lang: ja
 nav:
   - modules/ROOT/nav.adoc
   - modules/dev-board/nav.adoc
