@@ -23,20 +23,43 @@ jobs:
           repository: spacecubics/sc-docs
           path: sc-docs
 
+      - name: Checkout Antora UI
+        uses: actions/checkout@v6.1.0
+        with:
+          repository: spacecubics/sc-docs-ui
+          ref: main
+          path: sc-docs-ui
+
       - name: Install Node.js
         uses: actions/setup-node@v6.5.0
         with:
           node-version: '24'
 
-      - name: Install Antora
-        run: npm install antora
+      - name: Set up Nix
+        uses: cachix/install-nix-action@v31.11.5
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build Antora UI and full-document extension
+        working-directory: sc-docs-ui
+        run: |
+          nix develop --command pnpm install --frozen-lockfile
+          nix develop --command pnpm run build
+          nix develop --command pnpm run bundle:mega
+
+      - name: Install dependencies with the local extension
+        working-directory: sc-docs
+        run: npm install --no-save ../sc-docs-ui/build/sc-docs-mega.tgz
 
       - name: Print Node and Antora version
-        run: |
-          npx node --version
-          npx antora --version
-
-      - name: Build it
         working-directory: sc-docs
         run: |
-          npx antora generate --log-failure-level warn antora-playbook-a1-local.yml
+          node --version
+          npx antora --version
+
+      - name: Generate A1 site
+        working-directory: sc-docs
+        run: >
+          npx antora generate --log-failure-level warn
+          --ui-bundle-url ../sc-docs-ui/build/ui-bundle.zip
+          antora-playbook-a1-local.yml

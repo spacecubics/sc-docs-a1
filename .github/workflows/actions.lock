@@ -6,6 +6,7 @@ workflows:
     '.github/workflows/build.yml':
         - 'actions/checkout@v6.1.0'
         - 'actions/setup-node@v6.5.0'
+        - 'cachix/install-nix-action@v31.11.5'
     '.github/workflows/codespell.yml':
         - 'actions/checkout@v6.1.0'
     '.github/workflows/dispatch-docs-build.yml':
@@ -39,6 +40,11 @@ dependencies:
         commit: 'sha1-249970729cb0ef3589644e2896645e5dc5ba9c38'
         owner_id: 44036562
         repo_id: 189476904
+    'cachix/install-nix-action@v31.11.5':
+        ref: 'v31.11.5'
+        commit: 'sha1-3dc140bfc76c49fbd4dd958429132e3746bcb086'
+        owner_id: 36824654
+        repo_id: 212301524
     'fernandrone/linelint@master':
         ref: 'master'
         commit: 'sha1-7907a5dca0c28ea7dd05c6d8d8cacded713aca11'
