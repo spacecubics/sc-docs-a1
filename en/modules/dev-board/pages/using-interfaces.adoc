@@ -31,6 +31,40 @@ With Bit 10 of SW1 set to OFF, the User LED circuit is disconnected from UIO2_15
 For instructions on blinking the User LED with Zephyr, see
 xref:software:run-zephyr-samples/blinky.adoc[].
 
+== User Switch (SW1 Bit 9)
+
+Use the User Switch (Bit 9 of SW1) to test a GPIO input.
+
+Bit 9 of SW1 controls the connection between the OBC's UIO2_14 pin and the pull-down resistor (R53).
+When you set Bit 9 to ON, R53 pulls UIO2_14 low and the OBC detects LOW.
+When you set Bit 9 to OFF, the switch disconnects R53. The FPGA's internal pull-up then pulls UIO2_14 high, so the OBC detects HIGH.
+
+To use the User Switch, configure UIO2_14 as an input and enable the pull-up in the FPGA.
+
+[NOTE]
+====
+The factory FPGA image enables the pull-up on UIO2_14.
+====
+
+The following diagram shows how the User Switch is connected.
+
+image::UserSW_Circuit.svg[User Switch circuit diagram]
+
+[width="60%",cols="1,1,1",options="header"]
+|===
+|SW1 Bit 9 |UIO2_14 Signal Level |GPIO Input Value
+|OFF |HIGH |1
+|ON  |LOW  |0
+|===
+
+[NOTE]
+====
+UIO2_14 remains connected to pin 15 of CON8 regardless of the setting of Bit 9 of SW1.
+Do not drive this pin from an external circuit while testing the User Switch.
+
+To use pin 15 of CON8 for IO with an external circuit, set Bit 9 of SW1 to OFF to disconnect the pull-down resistor from UIO2_14.
+====
+
 == User Temperature Sensor (IC7)
 
 Use the User Temperature Sensor (IC7) to test software that communicates over I2C.
