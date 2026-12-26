@@ -102,3 +102,36 @@ Use test points TP26 (SCL) and TP27 (SDA) to observe the I2C waveforms with a lo
 Do not connect User IO outputs from the FPGA to TP26 or TP27.
 The signals belong to different power domains, and connecting them may damage the hardware.
 ====
+
+== FPGA UART Interface (CON2)
+
+Use the FPGA UART interface for serial communication between the FPGA on the OBC and a PC.
+
+Bits 3 and 4 of SW1 connect UIO4_04 and UIO4_03 on the OBC to channel C of the USB-to-serial converter (FT4232H, IC2).
+To use the UART console, set Bits 3 and 4 of SW1 to ON.
+Use a USB Micro-B cable to connect the DEBUG interface (CON2) on the Dev Board to the PC.
+
+[NOTE]
+====
+The factory FPGA image uses this interface for the Cortex-M3 UART console.
+====
+
+The following diagram shows how the FPGA UART interface is connected.
+
+image::FPGA_UART_Circuit.svg[FPGA UART circuit diagram]
+
+[width="80%",cols="1,2,2,2",options="header"]
+|===
+|SW1 Bit |Signal |OFF |ON
+|Bit 3 |UIO4_04 |Disconnected from IC2 |Connected to IC2
+|Bit 4 |UIO4_03 |Disconnected from IC2 |Connected to IC2
+|===
+
+[NOTE]
+====
+UIO4_04 and UIO4_03 remain connected to pins 5 and 4 of CON12, respectively, regardless of the SW1 settings.
+To use either signal with an external circuit through CON12, set the corresponding bit of SW1 to OFF to disconnect the signal from IC2.
+====
+
+On the PC, open the serial port for channel C to access the UART console.
+For instructions on displaying messages on the Zephyr console, see xref:software:run-zephyr-samples/hello-world.adoc[].

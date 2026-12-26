@@ -105,3 +105,36 @@ TP26（SCL）と TP27（SDA）は、ロジックアナライザーやオシロ�
 TP26 と TP27 には、FPGA から出力するユーザー IO 信号を接続しないでください。
 電源ドメインが異なるため、故障の原因になります。
 ====
+
+== FPGA UART インターフェース（CON2）
+
+FPGA UART インターフェースは、OBC の FPGA と PC の間のシリアル通信に使用します。
+
+OBC の UIO4_04 と UIO4_03 は、SW1 の Bit 3 と Bit 4 を介して、USB シリアル変換 IC（FT4232H、IC2）のチャネル C に接続されています。
+UART コンソールを使用する場合は、SW1 の Bit 3 と Bit 4 をどちらも ON にし、USB Micro-B ケーブルで Dev Board の DEBUG インターフェース（CON2）と PC を接続してください。
+
+[NOTE]
+====
+OBC の出荷時に書き込まれている標準イメージでは、Cortex-M3 の UART コンソールとして使用できます。
+====
+
+FPGA UART インターフェースの接続概略図を以下に示します。
+
+:fpga-uart-alt: FPGA UART インターフェースの接続概略図
+image::scobc-a1:dev-board:FPGA_UART_Circuit.svg[{fpga-uart-alt}]
+
+[width="80%",cols="1,2,2,2",options="header"]
+|===
+|SW1 の Bit |信号 |OFF |ON
+|Bit 3 |UIO4_04 |IC2 から切断 |IC2 に接続
+|Bit 4 |UIO4_03 |IC2 から切断 |IC2 に接続
+|===
+
+[NOTE]
+====
+SW1 の設定にかかわらず、UIO4_04 は CON12 の 5 番ピンに、UIO4_03 は CON12 の 4 番ピンに接続されています。
+CON12 を介して外部回路と接続する場合は、SW1 の対応するビットを OFF にして、信号線を IC2 から切り離してください。
+====
+
+PC でチャネル C に対応するシリアルポートを開くと、UART コンソールを使用できます。
+Zephyr のコンソールにメッセージを表示する手順については、xref:software:run-zephyr-samples/hello-world.adoc[] を参照してください。
