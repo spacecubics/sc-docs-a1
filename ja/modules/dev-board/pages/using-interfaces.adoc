@@ -175,3 +175,33 @@ CON10 を介して外部回路と接続する場合は、SW1 の対応するビ�
 ====
 
 PC でチャネル D に対応するシリアルポートを開いてください。
+
+== Serial Wire Debug インターフェース（CON2）
+
+Serial Wire Debug（SWD）インターフェースは、OBC の FPGA に実装された Cortex-M3 のデバッグに使用します。
+
+OBC の UIO4_02 と UIO4_01 は、SW1 の Bit 5 と Bit 6 を介して、USB シリアル変換 IC（FT4232H、IC2）のチャネル B に接続されています。
+SWD を使用する場合は、SW1 の Bit 5 と Bit 6 をどちらも ON にし、
+USB Micro-B ケーブルで Dev Board の DEBUG インターフェース（CON2）と PC を接続してください。
+
+[NOTE]
+====
+OBC の出荷時に書き込まれている標準イメージでは、UIO4_02 にデータ信号（SWDIO）、UIO4_01 にクロック信号（SWCLK）が割り当てられています。
+====
+Serial Wire Debug インターフェースの接続概略図を以下に示します。
+
+:swd-alt: Serial Wire Debug インターフェースの接続概略図
+image::scobc-a1:dev-board:SWD_Circuit.svg[{swd-alt}]
+
+[width="80%",cols="1,2,2,2",options="header"]
+|===
+|SW1 の Bit |信号 |OFF |ON
+|Bit 5 |UIO4_02（SWDIO） |IC2 から切断 |IC2 に接続
+|Bit 6 |UIO4_01（SWCLK） |IC2 から切断 |IC2 に接続
+|===
+
+[NOTE]
+====
+SW1 の設定にかかわらず、UIO4_02 は CON12 の 3 番ピンに、UIO4_01 は CON12 の 2 番ピンに接続されています。
+CON12 を介して外部回路と接続する場合は、SW1 の対応するビットを OFF にして、信号線を IC2 から切り離してください。
+====

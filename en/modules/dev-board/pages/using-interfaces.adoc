@@ -171,3 +171,33 @@ To use either signal with an external circuit through CON10, set the correspondi
 ====
 
 On the PC, open the serial port for channel D.
+
+== Serial Wire Debug Interface (CON2)
+
+Use the Serial Wire Debug (SWD) interface to debug the Cortex-M3 implemented in the FPGA on the OBC.
+
+Bits 5 and 6 of SW1 connect UIO4_02 and UIO4_01 on the OBC to channel B of the USB-to-serial converter (FT4232H, IC2).
+To use SWD, set Bits 5 and 6 of SW1 to ON.
+Use a USB Micro-B cable to connect the DEBUG interface (CON2) on the Dev Board to the PC.
+
+[NOTE]
+====
+The factory FPGA image assigns the data signal (SWDIO) to UIO4_02 and the clock signal (SWCLK) to UIO4_01.
+====
+
+The following diagram shows how the Serial Wire Debug interface is connected.
+
+image::SWD_Circuit.svg[Serial Wire Debug circuit diagram]
+
+[width="80%",cols="1,2,2,2",options="header"]
+|===
+|SW1 Bit |Signal |OFF |ON
+|Bit 5 |UIO4_02 (SWDIO) |Disconnected from IC2 |Connected to IC2
+|Bit 6 |UIO4_01 (SWCLK) |Disconnected from IC2 |Connected to IC2
+|===
+
+[NOTE]
+====
+UIO4_02 and UIO4_01 remain connected to pins 3 and 2 of CON12, respectively, regardless of the SW1 settings.
+To use either signal with an external circuit through CON12, set the corresponding bit of SW1 to OFF to disconnect the signal from IC2.
+====
