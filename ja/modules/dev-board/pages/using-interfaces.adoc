@@ -138,3 +138,40 @@ CON12 を介して外部回路と接続する場合は、SW1 の対応するビ�
 
 PC でチャネル C に対応するシリアルポートを開くと、UART コンソールを使用できます。
 Zephyr のコンソールにメッセージを表示する手順については、xref:software:run-zephyr-samples/hello-world.adoc[] を参照してください。
+
+== TRCH UART インターフェース（CON2）
+
+TRCH UART インターフェースは、OBC の TRCH と PC の間のシリアル通信に使用します。
+PC から UART を介して TRCH の内部状態をデバッグできます。
+
+OBC の TRCH_UART_RX と TRCH_UART_TX は、SW1 の Bit 1 と Bit 2 を介して、USB シリアル変換 IC（FT4232H、IC2）のチャネル D に接続されています。
+TRCH UART を使用する場合は、SW1 の Bit 1 と Bit 2 をどちらも ON にし、
+USB Micro-B ケーブルで Dev Board の DEBUG インターフェース（CON2）と PC を接続してください。
+
+
+[NOTE]
+====
+TRCH UART を使用するには、OBC の CON1 の 30 番ピンと 31 番ピンの接続先が、どちらも TRCH である必要があります。
+接続先は出荷時のハードウェアオプションで決まり、FPGA の設計やソフトウェアでは変更できません。
+詳細は、xref:ROOT:interface-specs.adoc#hwopt[ハードウェアオプションと IO の接続関係]を参照してください。
+====
+
+TRCH UART インターフェースの接続概略図を以下に示します。
+
+:trch-uart-alt: TRCH UART インターフェースの接続概略図
+image::scobc-a1:dev-board:TRCH_UART_Circuit.svg[{trch-uart-alt}]
+
+[width="80%",cols="1,2,2,2",options="header"]
+|===
+|SW1 の Bit |信号 |OFF |ON
+|Bit 1 |TRCH_UART_RX |IC2 から切断 |IC2 に接続
+|Bit 2 |TRCH_UART_TX |IC2 から切断 |IC2 に接続
+|===
+
+[NOTE]
+====
+SW1 の設定にかかわらず、TRCH_UART_RX は CON10 の 5 番ピンに、TRCH_UART_TX は CON10 の 4 番ピンに接続されています。
+CON10 を介して外部回路と接続する場合は、SW1 の対応するビットを OFF にして、信号線を IC2 から切り離してください。
+====
+
+PC でチャネル D に対応するシリアルポートを開いてください。

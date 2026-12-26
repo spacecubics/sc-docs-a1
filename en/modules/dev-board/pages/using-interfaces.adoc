@@ -135,3 +135,39 @@ To use either signal with an external circuit through CON12, set the correspondi
 
 On the PC, open the serial port for channel C to access the UART console.
 For instructions on displaying messages on the Zephyr console, see xref:software:run-zephyr-samples/hello-world.adoc[].
+
+== TRCH UART Interface (CON2)
+
+Use the TRCH UART interface for serial communication between the TRCH on the OBC and a PC.
+You can use the UART to inspect the internal state of the TRCH while debugging.
+
+Bits 1 and 2 of SW1 connect TRCH_UART_RX and TRCH_UART_TX on the OBC to channel D of the USB-to-serial converter (FT4232H, IC2).
+To use the TRCH UART, set Bits 1 and 2 of SW1 to ON.
+Use a USB Micro-B cable to connect the DEBUG interface (CON2) on the Dev Board to the PC.
+
+[NOTE]
+====
+The TRCH UART requires both pins 30 and 31 of CON1 on the OBC to be connected to the TRCH.
+The hardware option selected at the factory determines these connections.
+You cannot change them through the FPGA design or software.
+For details, see xref:ROOT:interface-specs.adoc#hwopt[Hardware Options and IO Connections].
+====
+
+The following diagram shows how the TRCH UART interface is connected.
+
+image::TRCH_UART_Circuit.svg[TRCH UART circuit diagram]
+
+[width="80%",cols="1,2,2,2",options="header"]
+|===
+|SW1 Bit |Signal |OFF |ON
+|Bit 1 |TRCH_UART_RX |Disconnected from IC2 |Connected to IC2
+|Bit 2 |TRCH_UART_TX |Disconnected from IC2 |Connected to IC2
+|===
+
+[NOTE]
+====
+TRCH_UART_RX and TRCH_UART_TX remain connected to pins 5 and 4 of CON10, respectively, regardless of the SW1 settings.
+To use either signal with an external circuit through CON10, set the corresponding bit of SW1 to OFF to disconnect the signal from IC2.
+====
+
+On the PC, open the serial port for channel D.
