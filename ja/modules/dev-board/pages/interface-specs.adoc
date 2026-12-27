@@ -531,8 +531,8 @@ VDD_UIO1として VDD_3V3_IO や VDD_3V3_DCDC を使用せず、ユーザーが�
 [width="70%",cols="1,1,2",options="header",]
 |===
 |ピン番号 |ピン名称 |説明
-|1 |GND |電源（GND）
-|2 |VDD_UIO1_TRM |電源（VDD_UIO1への入力）
+|1 |VDD_UIO1_TRM |電源（VDD_UIO1への入力）
+|2 |GND |電源（GND）
 |===
 
 ---
@@ -546,8 +546,8 @@ VDD_UIO2 として VDD_3V3_IO や VDD_3V3_DCDC を使用せず、ユーザーが
 [width="70%",cols="1,1,2",options="header",]
 |===
 |ピン番号 |ピン名称 |説明
-|1 |GND |電源（GND）
-|2 |VDD_UIO2_TRM |電源（VDD_UIO2への入力）
+|1 |VDD_UIO2_TRM |電源（VDD_UIO2への入力）
+|2 |GND |電源（GND）
 |===
 
 ---

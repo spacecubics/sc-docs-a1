@@ -525,8 +525,8 @@ Connector: TB003-500-P02BE (Same Sky)
 [width="70%",cols="1,1,2",options="header",]
 |===
 |Pin Number |Pin Name |Description
-|1 |GND |Power Supply (GND)
-|2 |VDD_UIO1_TRM |Power (Input to VDD_UIO1)
+|1 |VDD_UIO1_TRM |Power (Input to VDD_UIO1)
+|2 |GND |Power Supply (GND)
 |===
 
 ---
@@ -540,8 +540,8 @@ Connector: TB003-500-P02BE (Same Sky)
 [width="70%",cols="1,1,2",options="header",]
 |===
 |Pin Number |Pin Name |Description
-|1 |GND |Power Supply (GND)
-|2 |VDD_UIO2_TRM |Power Supply (Input to VDD_UIO2)
+|1 |VDD_UIO2_TRM |Power Supply (Input to VDD_UIO2)
+|2 |GND |Power Supply (GND)
 |===
 
 ---
