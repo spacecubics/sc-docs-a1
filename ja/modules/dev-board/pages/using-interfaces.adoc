@@ -266,3 +266,29 @@ image::scobc-a1:dev-board:VDD_UIO_MODE2.svg["MODE2 - VDD_3V3_DCDC"]
 
 :vdd-uio-mode3-alt: MODE3 - 外部電源（CON20、CON21）
 image::scobc-a1:dev-board:VDD_UIO_MODE3.svg[{vdd-uio-mode3-alt}]
+
+== UIO1 インターフェース（CON6、CON7）
+
+UIO1 インターフェースは、OBC の FPGA と外部回路の間で信号を入出力するために使用します。
+UIO1 の 16 本の信号（UIO1_00 ～ UIO1_15）は CON6 に、UIO1 の IO 電源（VDD_UIO1）と GND は CON7 に接続されています。
+UIO1 の 16 本の信号は、すべて VDD_UIO1 の電圧で動作します。
+
+Dev Board の出荷時には、CON6 と CON7 にピンソケットは実装されていません。
+
+[NOTE]
+====
+OBC の出荷時に書き込まれている標準イメージでは、UIO1 に UART 6 チャネルと I2C 2 チャネルが割り当てられています。
+各信号の割り当てについては、xref:fpga:pin_description.adoc[] を参照してください。
+====
+
+UIO1 の信号線と VDD_UIO1 の電源経路を以下に示します。
+
+:uio1-alt: UIO1 の信号線と JP4 で選択した電源から VDD_UIO1 までの接続概略図
+image::scobc-a1:dev-board:UIO1_Circuit.svg[{uio1-alt}]
+
+VDD_UIO1 の供給元は、JP4 で切り替えることができます。
+Dev Board の出荷時は JP4 が MODE1 に設定されており、OBC から 3.3 V が供給されます。
+
+3.3 V 以外の IO 電圧で UIO1 を使用する場合は、JP4 を MODE3 に設定し、CON20 から外部電源を供給してください。
+
+モードの選び方と電源の切り替え方法については、<<vdd-uio>>を参照してください。

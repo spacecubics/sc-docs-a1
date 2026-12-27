@@ -261,3 +261,28 @@ Set the external supply voltage to match the selected IO standard.
 Supply power to VDD_UIO1 through CON20 and to VDD_UIO2 through CON21.
 
 image::VDD_UIO_MODE3.svg["MODE3 - External Power Supply (CON20, CON21)"]
+
+== UIO1 Interface (CON6, CON7)
+
+Use the UIO1 interface to exchange signals between the FPGA on the OBC and an external circuit.
+CON6 carries the 16 UIO1 signals (UIO1_00 through UIO1_15). CON7 provides the UIO1 IO supply (VDD_UIO1) and ground (GND).
+All 16 signals operate at the voltage supplied by VDD_UIO1.
+
+The Dev Board ships without pin sockets installed at CON6 and CON7.
+
+[NOTE]
+====
+The factory FPGA image assigns six UART channels and two I2C channels to UIO1.
+For individual pin assignments, see xref:scobc-a1-ja:fpga:pin_description.adoc[User IO Pin Description] (currently Japanese version only).
+====
+
+The following diagram shows the UIO1 signals and the power path for VDD_UIO1.
+
+image::UIO1_Circuit.svg[UIO1 signals and power path from JP4 to VDD_UIO1]
+
+Use JP4 to select the power source for VDD_UIO1.
+The Dev Board ships with JP4 set to MODE1, in which the OBC supplies 3.3 V.
+
+To use UIO1 at an IO voltage other than 3.3 V, set JP4 to MODE3 and connect an external power supply to CON20.
+
+For guidance on choosing a mode and switching power sources, see <<vdd-uio>>.
