@@ -104,33 +104,54 @@ VIN_Aと VIN_Bは、冗長化の目的で OBC内部で別々の電源回路に�
 OBCに入力する電源が 1系統しか無い場合、VIN_Aと VIN_Bにはすべて同じ電源を接続して構いません。
 
 === User IO Group 1, 2
-User IO Group 1, 2は、FPGAに接続され、ユーザーが自由に使用できる信号です。
-User IO Group 1は FPGAの Bank 34、User IO Group 2は FPGAの Bank 35を専有しています。
 
-[width="80%",options="header"]
-|====
-| User IO| 信号名規則| IO本数| FPGA Bank| 対応するIO電源ピン
+User IO Group 1（UIO1）と User IO Group 2（UIO2）は、FPGA に接続され、ユーザーが用途に合わせて自由に使用できる IO です。
+各グループは FPGA の IO Bank を 1 つずつ専有し、それぞれ 16 本の信号が同じ IO 電源を使用します。
 
-| Group 1| UIO1_(Number)| 16本| Bank 34| VDD_UIO1
-| Group 2| UIO2_(Number)| 16本| Bank 35| VDD_UIO2
-|====
+[cols="1,2,1,1,1",options="header"]
+|===
+|User IO |信号名 |IO 本数 |FPGA Bank |IO 電源
+|Group 1 |UIO1_00 ～ UIO1_15 |16 本 |Bank 34 |VDD_UIO1
+|Group 2 |UIO2_00 ～ UIO2_15 |16 本 |Bank 35 |VDD_UIO2
+|===
 
-User IO Groupは VDD_UIO1, VDD_UIO2に任意の IO電圧を印加して使用する事ができます。
-FPGAで使用したいIOに合ったIO電圧を印加してください。
+ユーザー IO の電源電圧は、FPGA で使用する IO 規格に合わせて選択できます。
+UIO1 の電圧は VDD_UIO1 で、UIO2 の電圧は VDD_UIO2 で、それぞれ独立して設定できます。
+IO Board から各電源ピンに、選択した電圧の電源を供給してください。
 
-FPGAの IO電源 (VCCO)は、FPGAの電源投入シーケンスに従い投入する必要があります。
-OBC Moduleが出力する VDD_3V3信号が Highになった時のみ電圧を印加する事で、FPGAの電源シーケンスを守る事ができます。
+OBC Module に搭載されている Artix-7 FPGA の IO Bank 電源（VCCO）の公称電圧は、1.2 V、1.35 V、1.5 V、1.8 V、2.5 V、3.3 V の 6 種類です。
+各 Bank の供給電圧は、使用する IO 規格に対応する公称電圧の ±5% 以内に収めてください。
+IO 規格ごとの公称電圧は、AMD の https://docs.amd.com/api/khub/documents/IbGcnPFe6eF19RHma_Y~IA/content#page=98[7 Series FPGAs SelectIO Resources User Guide（UG471）]の表 1-55 を参照してください。
+電源電圧の許容範囲は、link:https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content#page=3[Artix 7 FPGAs Data Sheet（DS181）]の表 2（注 5）を参照してください。
 
-以下の回路構成例を参考に、回路を構成してください。
-回路例は User IO Group 1の場合の例のため、User IO Group 2に適用する場合、ピン番号などを読み替えてください。
+VDD_UIO1 を例に、IO 電源の回路構成を説明します。
+VDD_UIO2 の場合は、VDD_UIO1 を VDD_UIO2 に読み替えてください。
 
-image::scobc-a1:ROOT:user_io_vdd33.png[scaledwidth=100%]
+*VDD_3V3_IO を使用する場合*
 
-User IOを 3.3 Vで使用する場合で、且つ IO Boardの回路の消費電流が 0.3 A未満の場合は、VDD_3V3を電源として使う事ができます。
+OBC Module は、CON1 の 37、38 番ピンから VDD_3V3_IO を出力します。
 
-image::scobc-a1:ROOT:user_io_vdd16.png[scaledwidth=100%]
+ユーザー IO の動作電圧が 3.3 V で、VDD_3V3_IO から供給する電流の合計が 300 mA 未満の場合は、IO Board 上で VDD_3V3_IO を VDD_UIO に直接接続できます。
 
-User IOを 1.6 Vで使用する場合や、IO Boardの回路の消費電流が 0.3 A以上の場合は、VDD_3V3をイネーブル信号とし、IO Board上で生成した電源を供給してください。
+VDD_3V3_IO から供給する電流の合計には、VDD_3V3_IO を使用するすべての Bank と IO Board 上の回路の消費電流を含めてください。
+
+:uio-direct-alt: VDD_3V3_IO を VDD_UIO1 に直接接続する例
+image::scobc-a1:ROOT:user_io_power_direct.svg[{uio-direct-alt}]
+
+*IO Board 上で電源を生成する場合*
+
+ユーザー IO の動作電圧が 3.3 V 以外の場合や、VDD_3V3_IO から供給する電流の合計が 300 mA 以上になる場合は、IO Board 上で必要な電圧を生成してください。
+
+IO Board 上で電源を生成する場合も、FPGA の電源シーケンスを守る必要があります。
+VDD_UIO は、VDD_3V3_IO と同時に投入するか、VDD_3V3_IO が 3.3 V（HIGH）まで立ち上がってから投入してください。
+VDD_UIO は、VDD_3V3_IO が 3.3 V を出力している間に切断するか、VDD_3V3_IO と同時に切断してください。
+
+以下の回路例では、この電源シーケンスに合わせて DC/DC コンバーターの動作を制御するため、イネーブル端子（EN）に VDD_3V3_IO を接続しています。
+DC/DC コンバーターの出力は VDD_UIO1 に接続します。
+電源の定格と推奨動作条件については、xref:electrical-specs.adoc[] を参照してください。
+
+:uio-dcdc-alt: VDD_3V3_IO で DC/DC コンバーターを有効にして VDD_UIO1 に給電する例
+image::scobc-a1:ROOT:user_io_power_dcdc.svg[{uio-dcdc-alt}]
 
 [[hwopt]]
 === ハードウェアオプションと IOの接続関係

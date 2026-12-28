@@ -47,3 +47,5 @@ IC13, provided on the Dev Board.
 VDD_UIO1:: Indicates the power supply to the FPGA bank to which UIO1 belongs.
 
 VDD_UIO2:: Indicates the power supply to the FPGA bank to which UIO2 belongs.
+
+VDD_UIO:: Collective term for VDD_UIO1 and VDD_UIO2.
