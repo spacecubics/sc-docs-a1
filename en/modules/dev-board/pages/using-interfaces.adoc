@@ -286,3 +286,35 @@ The Dev Board ships with JP4 set to MODE1, in which the OBC supplies 3.3 V.
 To use UIO1 at an IO voltage other than 3.3 V, set JP4 to MODE3 and connect an external power supply to CON20.
 
 For guidance on choosing a mode and switching power sources, see <<vdd-uio>>.
+
+== UIO2 Interface (CON8, CON9)
+
+Use the UIO2 interface to exchange signals between the FPGA on the OBC and an external circuit.
+CON8 carries the 16 UIO2 signals (UIO2_00 through UIO2_15). CON9 provides the UIO2 IO supply (VDD_UIO2) and ground (GND).
+All 16 signals operate at the voltage supplied by VDD_UIO2.
+
+The Dev Board ships without pin sockets installed at CON8 and CON9.
+
+[NOTE]
+====
+The factory FPGA image assigns one SPI channel and ten GPIO signals to UIO2.
+For individual pin assignments, see xref:scobc-a1-ja:fpga:pin_description.adoc[User IO Pin Description] (currently Japanese version only).
+====
+
+The following diagram shows the UIO2 signals and the power path for VDD_UIO2.
+
+image::UIO2_Circuit.svg[UIO2 signals and power path from JP5 to VDD_UIO2]
+
+[NOTE]
+====
+To use pin 15 of CON8 (UIO2_14) with an external circuit, set Bit 9 of SW1 to OFF to disconnect the User Switch pull-down resistor.
+
+To use pin 16 of CON8 (UIO2_15) with an external circuit, set Bit 10 of SW1 to OFF to disconnect the User LED circuit.
+====
+
+Use JP5 to select the power source for VDD_UIO2.
+The Dev Board ships with JP5 set to MODE1, in which the OBC supplies 3.3 V.
+
+To use UIO2 at an IO voltage other than 3.3 V, set JP5 to MODE3 and connect an external power supply to CON21.
+
+For guidance on choosing a mode and switching power sources, see <<vdd-uio>>.
