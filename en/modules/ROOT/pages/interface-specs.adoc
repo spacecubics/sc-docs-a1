@@ -104,33 +104,52 @@ VIN_A and VIN_B each supply power to the OBC from independent power circuits to 
 If the OBC has only one power supply input, the same power source can be connected to both VIN_A and VIN_B.
 
 === User IO Group 1 and 2
-User IO Group 1 and 2 are signals connected to the FPGA that can be used freely by the user.
-User IO Group 1 is assigned to FPGA Bank 34, while User IO Group 2 is assigned to FPGA Bank 35.
 
-[width="80%",options="header"]
-|====
-| User IO | Signal Naming Convention | Number of IOs | FPGA Bank | Corresponding IO Power Pin
+User IO Group 1 (UIO1) and User IO Group 2 (UIO2) provide FPGA IO pins that you can use freely to suit your application.
+Each group has a dedicated FPGA IO bank. All 16 signals in a group share the same IO supply.
 
-| Group 1 | UIO1_(Number) | 16 pins | Bank 34 | VDD_UIO1
-| Group 2 | UIO2_(Number) | 16 pins | Bank 35 | VDD_UIO2
-|====
+[cols="1,2,1,1,1",options="header"]
+|===
+|User IO |Signals |Number of Signals |FPGA Bank |IO Supply
+|Group 1 |UIO1_00 through UIO1_15 |16 |Bank 34 |VDD_UIO1
+|Group 2 |UIO2_00 through UIO2_15 |16 |Bank 35 |VDD_UIO2
+|===
 
-The User IO Group can be utilized by supplying any IO voltage to VDD_UIO1 and VDD_UIO2.
-Apply the correct IO voltage to the IO pin intended for use with the FPGA.
+The User IO supply voltage can be selected to match the IO standards used in the FPGA.
+The operating voltages of UIO1 and UIO2 can be set independently through VDD_UIO1 and VDD_UIO2, respectively.
+Supply power from the IO Board to each power pin at the selected voltage.
 
-The FPGA IO power supply (VCCO) must be activated following the FPGA power-up sequence.
-Applying voltage only when the VDD_3V3 signal from the OBC module is high ensures the FPGA power-up sequence is maintained.
+The Artix-7 FPGA on the OBC Module supports six nominal IO bank supply voltages (VCCO): 1.2 V, 1.35 V, 1.5 V, 1.8 V, 2.5 V, and 3.3 V.
+Keep the supply voltage for each bank within ±5% of the nominal voltage required by the selected IO standard.
+For the nominal voltage of each IO standard, see Table 1-55 in AMD's https://docs.amd.com/api/khub/documents/IbGcnPFe6eF19RHma_Y~IA/content#page=98[7 Series FPGAs SelectIO Resources User Guide (UG471)].
+For the voltage tolerance, see Note 5 to Table 2 in the https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content#page=3[Artix 7 FPGAs Data Sheet (DS181)].
 
-Please configure the circuit according to the following circuit diagram.
-This circuit example is for User IO Group 1. When applying it to User IO Group 2, please adjust the pin numbers and other relevant details accordingly.
+The following examples illustrate IO power supply configurations using VDD_UIO1.
+For VDD_UIO2, replace VDD_UIO1 with VDD_UIO2 in the diagrams.
 
-image::scobc-a1:ROOT:user_io_vdd33.png[scaledwidth=100%]
+*Using VDD_3V3_IO*
 
-When using User IO at 3.3 V or when the IO Board consumes less than 0.3 A, VDD_3V3 can serve as the power supply.
+The OBC Module supplies VDD_3V3_IO on pins 37 and 38 of CON1.
 
-image::scobc-a1:ROOT:user_io_vdd16.png[scaledwidth=100%]
+If the User IO operating voltage is 3.3 V and the total current drawn from VDD_3V3_IO is less than 300 mA, you can connect VDD_3V3_IO directly to VDD_UIO on the IO Board.
 
-If User IO operates at 1.6 V or the IO Board’s current consumption is 0.3 A or more, use VDD_3V3 as the enable signal and provide power from the IO Board’s power supply.
+When calculating the total current drawn from VDD_3V3_IO, include all FPGA banks and IO Board circuits powered by VDD_3V3_IO.
+
+image::user_io_power_direct.svg[Direct connection from VDD_3V3_IO to VDD_UIO1]
+
+*Generating the supply voltage on the IO Board*
+
+If the User IO operating voltage differs from 3.3 V or the total current drawn from VDD_3V3_IO would reach or exceed 300 mA, generate the required voltage on the IO Board.
+
+The FPGA power sequencing requirements also apply when the IO Board generates the supply voltage.
+Turn on VDD_UIO at the same time as VDD_3V3_IO or wait until VDD_3V3_IO has risen to 3.3 V (HIGH) before turning on VDD_UIO.
+Turn off VDD_UIO while VDD_3V3_IO is still supplying 3.3 V or at the same time as VDD_3V3_IO.
+
+In the following circuit example, VDD_3V3_IO is connected to the enable pin (EN) of the DC/DC converter to meet these power sequencing requirements.
+The output of the DC/DC converter is connected to VDD_UIO1.
+For supply ratings and recommended operating conditions, see xref:electrical-specs.adoc[].
+
+image::user_io_power_dcdc.svg[VDD_3V3_IO enables the DC/DC converter that supplies VDD_UIO1]
 
 [[hwopt]]
 === Hardware Options and IO Connections

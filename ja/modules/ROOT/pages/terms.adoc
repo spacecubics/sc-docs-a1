@@ -45,3 +45,5 @@ VDD_3V3_DCDC:: Dev Board 上に設けられている降圧 DC/DC コンバータ
 VDD_UIO1:: UIO1 が属する FPGA Bank への電源を示す。
 
 VDD_UIO2:: UIO2 が属する FPGA Bank への電源を示す。
+
+VDD_UIO:: VDD_UIO1 および VDD_UIO2 の総称。
