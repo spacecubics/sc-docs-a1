@@ -619,6 +619,7 @@ image::JP3_Status.svg[JP3_Status.svg]
 |===
 
 ---
+[[jp4]]
 == Power Input Switching Interface (VDD_UIO1) (JP4)
 
 JP4 is the interface that allows power input for VDD_UIO1 to be selected from VDD_3V3_IO, VDD_3V3_DCDC, or CON20. +
@@ -645,6 +646,7 @@ image::JP4_Status.svg[JP4_Status.svg]
 |===
 
 ---
+[[jp5]]
 == Power Input Switching Interface (VDD_UIO2) (JP5)
 
 JP5 is the interface that allows power input for VDD_UIO2 to be selected from VDD_3V3_IO, VDD_3V3_DCDC, or CON21. +
@@ -756,22 +758,3 @@ Component: SML-D12M8WT86 (ROHM)
 |Component Number |LED Color |Description
 |LED11 |Yellow-Green |Connected to OBC's UIO2_15 via SW1
 |===
-
----
-== About VDD_UIO
-Any voltage can be applied to VDD_UIO1 and VDD_UIO2 for use. +
-However, the FPGA's IO power supply must follow the FPGA power-up sequence. Applying voltage after VDD_3V3_IO goes High ensures compliance with the power-up sequence. +
-The Dev Board incorporates power switches (IC14, IC15) on the VDD_UIO lines to prevent applying FPGA IO voltage without adhering to the power sequence. +
-Furthermore, due to voltage and current capacity constraints on VDD_3V3_IO, JP4 and JP5 enable switching the power input to VDD_UIO between the following three patterns:
-
-*VDD_UIO = VDD_3V3_IO*
-
-image::VDD_UIO-VDD_3V3_IO.svg[VDD_UIO-VDD_3V3_IO.svg, align="left"]
-
-*VDD_UIO = VDD_3V3_DCDC*
-
-image::VDD_UIO-VDD_DCDC.svg[VDD_UIO-VDD_DCDC.svg, align="left"]
-
-*VDD_UIO = Block Terminal Input*
-
-image::VDD_UIO-TRM.svg[VDD_UIO-TRM.svg, align="left"]

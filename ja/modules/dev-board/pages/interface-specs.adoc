@@ -625,6 +625,7 @@ image::scobc-a1:dev-board:JP3_Status.svg[JP3_Status.svg]
 |===
 
 ---
+[[jp4]]
 == 電源入力切替 インターフェース (VDD_UIO1)（JP4）
 
 JP4は VDD_UIO1 への電源を VDD_3V3_IO, VDD_3V3_DCDC, CON20の中から選択することができるインターフェースです。 +
@@ -651,6 +652,7 @@ image::scobc-a1:dev-board:JP4_Status.svg[JP4_Status.svg]
 |===
 
 ---
+[[jp5]]
 == 電源入力切替 インターフェース (VDD_UIO2)（JP5）
 
 JP5は VDD_UIO2 への電源を VDD_3V3_IO, VDD_3V3_DCDC, CON21の中から選択することができるインターフェースです。 +
@@ -762,22 +764,3 @@ LED11はユーザーが自由に使用できるLEDです。
 |部品番号 |LED色 |説明
 |LED11 |黄緑色 |SW1を経由してOBCのUIO2_15へ接続
 |===
-
----
-== VDD_UIOについて
-VDD_UIO1およびVDD_UIO2には任意の電圧を印加して使用することができます。 +
-ただしFPGAのIO電源はFPGAの電源投入シーケンスに従う必要があり、VDD_3V3_IOがHighになった後に電圧を印加することで電源シーケンスを守ることができます。 +
-Dev BoardではVDD_UIOライン上にパワースイッチ（IC14, IC15）を設けることで、電源シーケンスを守らずにFPGAのIO電圧を印加する事態を防止できます。 +
-またVDD_3V3_IOには電圧値や電流容量の制約があることから、JP4, JP5により、VDD_UIOへの入力を以下の3パターンへ切り替えることを可能にしています。
-
-*VDD_UIO = VDD_3V3_IO*
-
-image::scobc-a1:dev-board:VDD_UIO-VDD_3V3_IO.svg[VDD_UIO-VDD_3V3_IO.svg, align="left"]
-
-*VDD_UIO = VDD_3V3_DCDC*
-
-image::scobc-a1:dev-board:VDD_UIO-VDD_DCDC.svg[VDD_UIO-VDD_DCDC.svg, align="left"]
-
-*VDD_UIO = Block Terminal Input*
-
-image::scobc-a1:dev-board:VDD_UIO-TRM.svg[VDD_UIO-TRM.svg, align="left"]
