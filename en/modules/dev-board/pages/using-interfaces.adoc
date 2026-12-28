@@ -201,3 +201,63 @@ image::SWD_Circuit.svg[Serial Wire Debug circuit diagram]
 UIO4_02 and UIO4_01 remain connected to pins 3 and 2 of CON12, respectively, regardless of the SW1 settings.
 To use either signal with an external circuit through CON12, set the corresponding bit of SW1 to OFF to disconnect the signal from IC2.
 ====
+
+[[vdd-uio]]
+== VDD_UIO Power Input Switching Interface (JP4, JP5)
+
+Select the supply voltage for VDD_UIO1 and VDD_UIO2 to match the IO standards used in each FPGA bank.
+VDD_UIO1 powers UIO1 (bank 34), and VDD_UIO2 powers UIO2 (bank 35).
+All signals in a bank share the same IO supply.
+
+The AMD Artix-7 FPGA on the OBC Module supports six nominal IO bank supply voltages (VCCO): 1.2 V, 1.35 V, 1.5 V, 1.8 V, 2.5 V, and 3.3 V.
+For the voltage required by each IO standard, see the VCCO (V) columns in Table 1-55 of AMD’s https://docs.amd.com/api/khub/documents/IbGcnPFe6eF19RHma_Y~IA/content#page=98[7 Series FPGAs SelectIO Resources User Guide (UG471)].
+
+[NOTE]
+====
+The 1.14 V to 3.465 V range in xref:electrical-specs.adoc[] is the recommended operating range for the external supply inputs with the OBC installed.
+Keep the supply voltage for each bank within ±5% of the nominal voltage required by the selected IO standard.
+For details, see Note 5 to Table 2 in AMD's https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content#page=3[Artix 7 FPGAs Data Sheet (DS181)].
+====
+
+The FPGA IO supplies (VDD_UIO1 and VDD_UIO2) must turn on at the same time as VDD_3V3_IO or after VDD_3V3_IO has risen to 3.3 V (HIGH).
+They must turn off while VDD_3V3_IO is still supplying 3.3 V or at the same time as VDD_3V3_IO.
+
+The Dev Board uses power switch IC14 for VDD_UIO1 and IC15 for VDD_UIO2.
+VDD_3V3_IO drives the enable pin (EN) of each switch to control when the IO supplies turn on and off, even when an external power supply is used.
+
+The Dev Board provides three modes for supplying power to VDD_UIO.
+You can set the modes for VDD_UIO1 and VDD_UIO2 independently.
+Select a mode for each supply based on the operating voltage and current requirements of the User IO circuits.
+If multiple circuits share a power source, use their combined current draw when selecting a mode.
+
+For the jumper position required for each mode, see xref:interface-specs.adoc#jp4[JP4 (VDD_UIO1)] or xref:interface-specs.adoc#jp5[JP5 (VDD_UIO2)] in the interface specifications.
+
+*MODE1 — VDD_3V3_IO*
+
+You can use MODE1 if the User IO circuits operate at 3.3 V and their combined current draw is less than 300 mA.
+The OBC supplies up to 300 mA through VDD_3V3_IO.
+
+image::VDD_UIO_MODE1.svg["MODE1 - VDD_3V3_IO"]
+
+*MODE2 — VDD_3V3_DCDC*
+
+You can use MODE2 if the User IO circuits operate at 3.3 V and their combined current draw is 300 mA or more.
+In this mode, the DC/DC converter on the Dev Board supplies power through VDD_3V3_DCDC.
+Keep the combined current draw of all circuits powered by VDD_3V3_DCDC within the DC/DC converter's maximum output current of 2 A.
+If you supply power to an external circuit through CON22, include its current draw in the total.
+
+[NOTE]
+====
+Always supply power to VIN_A when using MODE2.
+The OBC can operate on VIN_B alone, but the DC/DC converter on the Dev Board requires VIN_A to generate VDD_3V3_DCDC.
+====
+
+image::VDD_UIO_MODE2.svg["MODE2 - VDD_3V3_DCDC"]
+
+*MODE3 — External Power Supply (CON20, CON21)*
+
+MODE3 is required for User IO voltages other than 3.3 V.
+Set the external supply voltage to match the selected IO standard.
+Supply power to VDD_UIO1 through CON20 and to VDD_UIO2 through CON21.
+
+image::VDD_UIO_MODE3.svg["MODE3 - External Power Supply (CON20, CON21)"]

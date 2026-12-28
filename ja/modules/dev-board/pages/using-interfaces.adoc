@@ -205,3 +205,64 @@ image::scobc-a1:dev-board:SWD_Circuit.svg[{swd-alt}]
 SW1 の設定にかかわらず、UIO4_02 は CON12 の 3 番ピンに、UIO4_01 は CON12 の 2 番ピンに接続されています。
 CON12 を介して外部回路と接続する場合は、SW1 の対応するビットを OFF にして、信号線を IC2 から切り離してください。
 ====
+
+[[vdd-uio]]
+== VDD_UIO 電源入力切替インターフェース（JP4、JP5）
+
+VDD_UIO1 と VDD_UIO2 には、FPGA の各 IO Bank で使用する IO 規格に合わせて、電源電圧を選択して供給してください。
+VDD_UIO1 は UIO1（Bank 34）、VDD_UIO2 は UIO2（Bank 35）の IO 電源です。
+同じ Bank 内のすべての信号は、共通の IO 電源を使用します。
+
+OBC Module に搭載されている AMD 製 Artix-7 FPGA がサポートする IO Bank 電源（VCCO）の公称電圧は、
+1.2 V、1.35 V、1.5 V、1.8 V、2.5 V、3.3 V の 6 種類です。
+使用する IO 規格に必要な電源電圧は、AMD の https://docs.amd.com/api/khub/documents/IbGcnPFe6eF19RHma_Y~IA/content#page=98[7 Series FPGAs SelectIO Resources User Guide（UG471）]の表 1-55「VCCO (V)」欄で確認してください。
+
+[NOTE]
+====
+xref:electrical-specs.adoc[電気的仕様]に示す 1.14 V ～ 3.465 V は、OBC 搭載時の外部電源入力の推奨動作範囲です。
+各 Bank の供給電圧は、使用する IO 規格に対応する公称電圧の ±5% 以内に収めてください。
+詳細は、AMD の https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content#page=3[Artix 7 FPGAs Data Sheet（DS181）]の表 2（注 5）を参照してください。
+====
+
+FPGA の IO 電源（VDD_UIO1、VDD_UIO2）は、VDD_3V3_IO と同時に投入するか、VDD_3V3_IO が 3.3 V（HIGH）まで立ち上がってから投入する必要があります。
+IO 電源は、VDD_3V3_IO が 3.3 V を出力している間に切断するか、VDD_3V3_IO と同時に切断する必要があります。
+
+Dev Board では、VDD_UIO1 と VDD_UIO2 の電源経路に、それぞれパワースイッチ（IC14、IC15）を設けています。
+各パワースイッチのイネーブル端子（EN）に VDD_3V3_IO を接続することで、外部電源を使用する場合も IO 電源の投入と切断のタイミングを制御しています。
+
+VDD_UIO の供給には 3 つのモードがあります。
+VDD_UIO1 と VDD_UIO2 の供給モードは、それぞれ独立して設定できます。
+ユーザー IO の動作電圧と消費電流に応じて、供給モードを選択してください。
+同じ電源を複数の回路で使用する場合は、各回路の消費電流の合計で判断してください。
+
+モードを切り替えるためのジャンパーソケットの設定方法は、インターフェース仕様の xref:interface-specs.adoc#jp4[JP4（VDD_UIO1）] または xref:interface-specs.adoc#jp5[JP5（VDD_UIO2）] を参照してください。
+
+*MODE1 — VDD_3V3_IO*
+
+ユーザー IO の動作電圧が 3.3 V で、消費電流の合計が 300 mA 未満の場合は、MODE1 を使用できます。
+OBC から供給される VDD_3V3_IO の最大出力電流は 300 mA です。
+
+image::scobc-a1:dev-board:VDD_UIO_MODE1.svg["MODE1 - VDD_3V3_IO"]
+
+*MODE2 — VDD_3V3_DCDC*
+
+ユーザー IO の動作電圧が 3.3 V で、消費電流の合計が 300 mA 以上の場合は、MODE2 を使用できます。
+Dev Board の DC/DC コンバーターから供給される VDD_3V3_DCDC を使用します。
+VDD_3V3_DCDC を使用する回路の消費電流の合計が、DC/DC コンバーターの最大出力電流（2 A）を超えないようにしてください。
+CON22 から外部回路に電源を供給する場合は、その消費電流も含めてください。
+
+[NOTE]
+====
+MODE2 を使用する場合は、必ず VIN_A に電源を供給してください。
+OBC は VIN_B のみでも動作しますが、Dev Board の DC/DC コンバーターが VDD_3V3_DCDC を生成するには VIN_A が必要です。
+====
+
+image::scobc-a1:dev-board:VDD_UIO_MODE2.svg["MODE2 - VDD_3V3_DCDC"]
+
+*MODE3 — 外部電源（CON20、CON21）*
+
+ユーザー IO の動作電圧が 3.3 V 以外の場合は、MODE3 を使用する必要があります。
+使用する IO 規格に合わせて外部電源の電圧を設定し、VDD_UIO1 には CON20 から、VDD_UIO2 には CON21 から電源を供給してください。
+
+:vdd-uio-mode3-alt: MODE3 - 外部電源（CON20、CON21）
+image::scobc-a1:dev-board:VDD_UIO_MODE3.svg[{vdd-uio-mode3-alt}]
